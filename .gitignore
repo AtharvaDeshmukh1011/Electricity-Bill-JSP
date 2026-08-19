@@ -1,0 +1,10 @@
+# Compiled JSP / Java
+*.class
+ElectricityBillApp/WEB-INF/work/
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+*.log

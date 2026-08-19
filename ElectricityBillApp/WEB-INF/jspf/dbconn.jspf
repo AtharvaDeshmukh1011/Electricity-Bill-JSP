@@ -1,0 +1,18 @@
+<%--
+  Shared DB connection settings for the Electricity Billing application.
+  Included (not directly requestable) by JSP pages that need a JDBC Connection.
+  Edit the four constants below to match your MySQL setup.
+--%>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="java.sql.DriverManager" %>
+<%!
+    // ---- MySQL connection settings ----
+    private static final String DB_URL  = "jdbc:mysql://127.0.0.1:3307/electricity_billing?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+    private static final String DB_USER = "billapp";
+    private static final String DB_PASS = "billapp123";
+
+    private Connection getConnection() throws Exception {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+    }
+%>
